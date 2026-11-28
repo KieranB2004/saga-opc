@@ -9,7 +9,6 @@ sys.path.insert(0, str(PROJECT_ROOT))
 import time
 import numpy as np
 import matplotlib.pyplot as plt
-from shapely import Polygon
 
 from config.config import CONFIG
 from geometry.convert_to_simulation_grid import convert_to_simulation_grid
@@ -43,30 +42,8 @@ threshold = CONFIG["printing"]["default_intensity_threshold"]
 
 developed_mask = fft_output_grid >= threshold
 
-fig, ax = plt.subplots(figsize=(8, 6))
-im = ax.imshow(developed_mask, cmap='Blues')
-ax.set_xlabel(f'X (pixels) / ({1000/PX_PER_UM:.2f} nm per pixel)')
-ax.set_ylabel(f'Y (pixels) / ({1000/PX_PER_UM:.2f} nm per pixel)')
-
-# printing desired mask outline
-um_to_pixel = 1.0 / PX_PER_UM
-for poly_points, _ in polygons:
-    pixels = (np.array(poly_points) * PX_PER_UM).tolist()
-    poly = Polygon(pixels)
-    ax.plot(poly.exterior.xy[0], poly.exterior.xy[1], 'k-', linewidth=4, linestyle='solid')
-
-ax.set_title('fft')
+# printing desired mask outlines
 step = 16
-ax.set_xticks(range(0, WINDOW_SIZE, step))
-ax.set_yticks(range(0, WINDOW_SIZE, step))
-
-
-end_total = time.perf_counter()
-
-print(end_total - start_total)
-
-plt.tight_layout()
-#plt.show()
 
 ga = GeneticAlgorithmOptimizer(
     population_size = POPULATION_SIZE,
@@ -89,10 +66,12 @@ fig, ax = plt.subplots(1, 2, figsize=(14, 6))
 
 ax[0].imshow(initial_developed_mask, cmap="Blues")
 
-for poly_points, _ in polygons:
-    pixels = (np.array(poly_points) * PX_PER_UM).tolist()
-    poly = Polygon(pixels)
-    ax[0].plot(poly.exterior.xy[0], poly.exterior.xy[1], "k-", linewidth=2)
+ax[0].contour(
+    output_grid,
+    levels=[0.5],
+    colors="black",
+    linewidths=2
+)
 
 ax[0].set_title("Initial Mask: Developed Resist")
 ax[0].set_xlabel(f"X (pixels) / ({1000/PX_PER_UM:.2f} nm per pixel)")

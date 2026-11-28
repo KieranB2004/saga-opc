@@ -4,13 +4,12 @@
 
 optimization:
   # GA Parameters (configurable per-experiment)
-  population_size: 50            # Default: 15 individuals per generation
-  crossover_parent_count: 40       # Number of parents selected for crossover
-  children_from_crossover: 10  # Children produced after parent removal
-  mutation_rate: 0.002
-  mutation_strength: 0.05
-  max_generations: 100
-  spatial_dimensions: [128, 128]  # width, height in grid units
+  population_size: 200            # Default: 15 individuals per generation
+  crossover_parent_count: 125       # Number of parents selected for crossover
+  children_from_crossover: 75  # Children produced after parent removal
+  mutation_rate: 0.0001
+  max_generations: 800
+  spatial_dimensions: [192, 192]  # width, height in grid units
   
 # ================================================================================
 # Gaussian Process Surrogate Model Settings
@@ -33,8 +32,8 @@ optics:
   numerical_aperture: 0.93
   coherence_factor_sigma: 1
   # ENGINEERING NOTE: these parameters below were found to be best for expected result modelling(near realtime)
-  grid_resolution_px_per_um: 100
-  window_size_xy: 128
+  grid_resolution_px_per_um: 150
+  window_size_xy: 192
 
 # ================================================================================
 # Error Metrics and Success Criteria
