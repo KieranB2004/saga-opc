@@ -4,11 +4,11 @@
 
 optimization:
   # GA Parameters (configurable per-experiment)
-  population_size: 125            # Default: 15 individuals per generation
-  crossover_parent_count: 90       # Number of parents selected for crossover
-  children_from_crossover: 35  # Children produced after parent removal
+  population_size: 150            # Default: 15 individuals per generation
+  crossover_parent_count: 50       # Number of parents selected for crossover
+  children_from_crossover: 100  # Children produced after parent removal
   mutation_rate: 0.0001
-  max_generations: 200
+  max_generations: 20
   spatial_dimensions: [192, 192]  # width, height in grid units
   
 # ================================================================================
@@ -16,12 +16,18 @@ optimization:
 # ================================================================================
 
 surrogate:
-  initial_training_points: 10      # Initial GP training set size before GA starts
-  update_frequency_generations: 5   # Retrain surrogate every N generations
-  kernel_type: "rbf"               # RBF (Gaussian) kernel; alternatives: "matern", "linear"
-  length_scale: 1.0                # Length scale hyperparameter for RBF kernel
-  noise_variance: 1e-6             # Observation noise standard deviation in GP model
-  use_noise_variance: true         # Include observation noise in GP model
+  initial_training_points: 20
+  update_frequency_generations: 5
+  kernel_type: "rbf"
+  length_scale: 1.0
+  noise_variance: 1e-6
+  use_noise_variance: true
+  pca_components: 8
+  inducing_points: 16
+  training_iterations: 5
+  batch_size: 512
+  max_training_points: 5000
+  torch_num_threads: 1
 
 # ================================================================================
 # Scalar Diffraction Simulation Parameters
