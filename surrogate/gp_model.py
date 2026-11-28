@@ -19,6 +19,9 @@ Date created: 2026-11-11
 
 import numpy as np
 from typing import Tuple, Optional
+from sklearn.gaussian_process import GaussianProcessRegressor
+from sklearn.gaussian_process.kernels import DotProduct, WhiteKernel
+from config.config import CONFIG
 
 
 # ================================================================================
@@ -99,10 +102,13 @@ class GaussianProcessSurrogate:
         length_scale: float = 1.0,
         noise_variance: float = 1e-6,
         normalize_targets: bool = True,
+        seed: int = CONFIG["experiment"]["random_seed"],
     ):
-        # TODO-gp-constructor-code
-        
-        pass  # Student implementation here
+        self.kernel_type = kernel_type
+        self.length_scale = length_scale
+        self.noise_variance = noise_variance
+        self.normalize_targets = normalize_targets
+        self.seed = seed
     
     def fit(
         self, 
@@ -110,15 +116,12 @@ class GaussianProcessSurrogate:
         train_y: np.ndarray,
     ) -> "GaussianProcessSurrogate":
         """Train GP model on aerial image evaluation data."""
-        # TODO-gp-fit-implementation-code
-        
-        pass  # Student implementation here
+        self.gpr = GaussianProcessRegressor(kernel = self.kernel_type,
+        random_state = self.seed).fit(train_X, train_y)
     
     def predict(
         self, 
         test_X: np.ndarray,
     ) -> Tuple[np.ndarray, np.ndarray]:
         """Predict mean and variance for new input configurations."""
-        # TODO-gp-predict-implementation-code
-        
-        pass  # Student implementation here
+        self.gpr.predict(test_X[:2,:], return_std = True)
