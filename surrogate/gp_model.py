@@ -124,4 +124,4 @@ class GaussianProcessSurrogate:
         test_X: np.ndarray,
     ) -> Tuple[np.ndarray, np.ndarray]:
         """Predict mean and variance for new input configurations."""
-        self.gpr.predict(test_X[:2,:], return_std = True)
+        self.gpr.predict(test_X[:2,:], return_std = True, return_cov = True)
