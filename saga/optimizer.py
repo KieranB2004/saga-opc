@@ -19,6 +19,9 @@ Date created: 2026-11-11
 
 import numpy as np
 from typing import Dict, Optional
+from config.config import CONFIG
+
+# NOTE: referenced code from https://scikit-learn.org/stable/auto_examples/gaussian_process/plot_gpr_noisy_targets.html#sphx-glr-auto-examples-gaussian-process-plot-gpr-noisy-targets-py
 
 
 # ================================================================================
@@ -113,12 +116,13 @@ class SurrogateAssistedGA:
     """
     
     def __init__(self, population_size: int = 15, initial_training_points: int = 10, 
-                 update_frequency_generations: int = 5):
-        # TODO-saga-constructor-code
-        
-        pass  # Student implementation here
+                 update_frequency_generations: int = 5,
+                 seed: int = CONFIG["experiment"]["random_seed"]):
+        self.population_size = population_size
+        self.initial_training_points = initial_training_points
+        self.update_frequency_generations = update_frequency_generations
+        self.seed = seed
     
     def optimize(self, objective_function=None):
-        # TODO-saga-evolve-loop-implementation
-        
+        rng = np.random.RandomState(self.seed)
         pass  # Student implementation here

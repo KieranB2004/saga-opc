@@ -22,7 +22,9 @@ from typing import Tuple, Optional
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import DotProduct, WhiteKernel
 from config.config import CONFIG
+from sklearn.gaussian_process.kernels import RBF
 
+# NOTE: referenced code from scikit learn documentation on GPR and example
 
 # ================================================================================
 # CLASS: GaussianProcessSurrogate
@@ -116,12 +118,29 @@ class GaussianProcessSurrogate:
         train_y: np.ndarray,
     ) -> "GaussianProcessSurrogate":
         """Train GP model on aerial image evaluation data."""
-        self.gpr = GaussianProcessRegressor(kernel = self.kernel_type,
-        random_state = self.seed).fit(train_X, train_y)
+        if self.kernel_type == "rbf":
+          kernel = RBF(length_scale = self.length_scale)
+        self.gpr = GaussianProcessRegressor(
+            kernel = kernel,
+            alpha = self.noise_variance,
+            normalize_y = self.normalize_targets,
+            random_state = self.seed
+        )
+        
+        self.gpr.fit(train_X, train_y)
+
+        return self
     
     def predict(
         self, 
         test_X: np.ndarray,
     ) -> Tuple[np.ndarray, np.ndarray]:
         """Predict mean and variance for new input configurations."""
-        self.gpr.predict(test_X[:2,:], return_std = True, return_cov = True)
+        mean, standard_deviation = self.gpr.predict(
+            test_X,
+            return_std=True
+        )
+
+        variance = standard_deviation ** 2
+
+        return mean, variance
