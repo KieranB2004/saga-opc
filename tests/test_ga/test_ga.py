@@ -257,15 +257,179 @@ fig.colorbar(
 )
 
 
-# ------------------------------------------------------------------------------
-# Plot 6: Genetic Algorithm Convergence
-# ------------------------------------------------------------------------------
+
+# ==============================================================================
+# 6. Retrieve Convergence Data
+# ==============================================================================
 
 # Retrieve the global best fitness history.
 fitness_history = ga.best_fitness_history
 
 # Include generation 0, representing the initial mask.
 generations = range(len(fitness_history))
+
+
+# ==============================================================================
+# 7. Configure Reusable Plotting Functions
+# ==============================================================================
+
+def configure_image_axis(axis):
+    """
+    Configure an image plot with consistent pixel coordinates
+    and equal aspect ratio to preserve mask geometry.
+    """
+
+    axis.set_aspect("equal")
+
+    axis.set_xticks(range(0, WINDOW_SIZE, step))
+    axis.set_yticks(range(0, WINDOW_SIZE, step))
+
+
+# ==============================================================================
+# 8. Figure 1: Combined Six-Plot Figure
+# ==============================================================================
+
+fig, ax = plt.subplots(
+    3,
+    2,
+    figsize=(16, 18),
+    constrained_layout=True
+)
+
+# ------------------------------------------------------------------------------
+# Plot 1: Initial Developed Resist
+# ------------------------------------------------------------------------------
+
+ax[0, 0].imshow(
+    initial_developed_mask,
+    cmap="Blues"
+)
+
+ax[0, 0].contour(
+    output_grid,
+    levels=[0.5],
+    colors="black",
+    linewidths=2
+)
+
+ax[0, 0].set_title("Initial Mask: Developed Resist")
+ax[0, 0].set_xlabel(
+    f"X (pixels) / ({1000/PX_PER_UM:.2f} nm per pixel)"
+)
+ax[0, 0].set_ylabel(
+    f"Y (pixels) / ({1000/PX_PER_UM:.2f} nm per pixel)"
+)
+
+
+# ------------------------------------------------------------------------------
+# Plot 2: Optimized Developed Resist
+# ------------------------------------------------------------------------------
+
+ax[0, 1].imshow(
+    optimized_developed_mask,
+    cmap="Blues"
+)
+
+ax[0, 1].contour(
+    best_mask,
+    levels=[0.5],
+    colors="black",
+    linewidths=2
+)
+
+ax[0, 1].set_title("Optimized Mask: Developed Resist")
+ax[0, 1].set_xlabel(
+    f"X (pixels) / ({1000/PX_PER_UM:.2f} nm per pixel)"
+)
+ax[0, 1].set_ylabel(
+    f"Y (pixels) / ({1000/PX_PER_UM:.2f} nm per pixel)"
+)
+
+
+# ------------------------------------------------------------------------------
+# Plot 3: Initial Aerial Image
+# ------------------------------------------------------------------------------
+
+initial_image_plot = ax[1, 0].imshow(
+    fft_output_grid,
+    cmap="inferno"
+)
+
+ax[1, 0].contour(
+    output_grid,
+    levels=[0.5],
+    colors="cyan",
+    linewidths=1.5
+)
+
+ax[1, 0].set_title("Initial Mask: Aerial Image")
+ax[1, 0].set_xlabel("X (pixels)")
+ax[1, 0].set_ylabel("Y (pixels)")
+
+fig.colorbar(
+    initial_image_plot,
+    ax=ax[1, 0],
+    label="Normalized Intensity"
+)
+
+
+# ------------------------------------------------------------------------------
+# Plot 4: Optimized Aerial Image
+# ------------------------------------------------------------------------------
+
+optimized_image_plot = ax[1, 1].imshow(
+    best_aerial_image,
+    cmap="inferno"
+)
+
+ax[1, 1].contour(
+    best_mask,
+    levels=[0.5],
+    colors="cyan",
+    linewidths=1.5
+)
+
+ax[1, 1].set_title("Optimized Mask: Aerial Image")
+ax[1, 1].set_xlabel("X (pixels)")
+ax[1, 1].set_ylabel("Y (pixels)")
+
+fig.colorbar(
+    optimized_image_plot,
+    ax=ax[1, 1],
+    label="Normalized Intensity"
+)
+
+
+# ------------------------------------------------------------------------------
+# Plot 5: Optimized Final Print Error Map
+# ------------------------------------------------------------------------------
+
+error_plot = ax[2, 0].imshow(
+    optimized_error_map,
+    cmap="Reds",
+    vmin=0,
+    vmax=1
+)
+
+ax[2, 0].set_title(
+    f"Optimized Final Print Error Map\n"
+    f"Incorrect Pixels: {optimized_error_count} "
+    f"({optimized_error_percentage:.2f}%)"
+)
+
+ax[2, 0].set_xlabel("X (pixels)")
+ax[2, 0].set_ylabel("Y (pixels)")
+
+fig.colorbar(
+    error_plot,
+    ax=ax[2, 0],
+    label="Printing Error (1 = Incorrect, 0 = Correct)"
+)
+
+
+# ------------------------------------------------------------------------------
+# Plot 6: Genetic Algorithm Convergence
+# ------------------------------------------------------------------------------
 
 ax[2, 1].plot(
     generations,
@@ -277,56 +441,240 @@ ax[2, 1].set_title("Genetic Algorithm Convergence")
 ax[2, 1].set_xlabel("Generation")
 ax[2, 1].set_ylabel("Best Fitness (MSE)")
 
-# Restrict the displayed MSE range to 0-12.
 ax[2, 1].set_ylim(0, 12)
 
 ax[2, 1].grid(True, alpha=0.3)
 
 
-# ==============================================================================
-# 7. Configure Image Plot Axes
-# ==============================================================================
+# ------------------------------------------------------------------------------
+# Configure Combined Figure Axes
+# ------------------------------------------------------------------------------
 
-# Apply equal aspect ratios only to image-based plots.
-# This preserves the geometric proportions of the simulated mask.
-image_axes = [
-    ax[0, 0],  # Initial developed resist
-    ax[0, 1],  # Optimized developed resist
-    ax[1, 0],  # Initial aerial image
-    ax[1, 1],  # Optimized aerial image
-    ax[2, 0]   # Initial print error map
-]
+for axis in [
+    ax[0, 0],
+    ax[0, 1],
+    ax[1, 0],
+    ax[1, 1],
+    ax[2, 0]
+]:
+    configure_image_axis(axis)
 
-for axis in image_axes:
-
-    # Preserve the physical proportions of the simulated image.
-    axis.set_aspect("equal")
-
-    # Configure pixel coordinate tick marks.
-    axis.set_xticks(range(0, WINDOW_SIZE, step))
-    axis.set_yticks(range(0, WINDOW_SIZE, step))
-
-
-# Keep the convergence plot rectangular.
-# Do not apply equal aspect ratio to this plot.
 ax[2, 1].set_aspect("auto")
 
 
-# ==============================================================================
-# 8. Display and Save Figure
-# ==============================================================================
-
-plt.savefig(
+# Save combined figure.
+fig.savefig(
     PROJECT_ROOT / "mask_comparison.png",
     dpi=300,
     bbox_inches="tight"
 )
 
+
+# ==============================================================================
+# 9. Figure 2: Developed Resist Comparison
+# ==============================================================================
+
+fig_resist, ax_resist = plt.subplots(
+    1,
+    2,
+    figsize=(14, 7),
+    constrained_layout=True
+)
+
+# Initial developed resist.
+ax_resist[0].imshow(
+    initial_developed_mask,
+    cmap="Blues"
+)
+
+ax_resist[0].contour(
+    output_grid,
+    levels=[0.5],
+    colors="black",
+    linewidths=2
+)
+
+ax_resist[0].set_title("Initial Mask: Developed Resist")
+ax_resist[0].set_xlabel("X (pixels)")
+ax_resist[0].set_ylabel("Y (pixels)")
+
+# Optimized developed resist.
+ax_resist[1].imshow(
+    optimized_developed_mask,
+    cmap="Blues"
+)
+
+ax_resist[1].contour(
+    best_mask,
+    levels=[0.5],
+    colors="black",
+    linewidths=2
+)
+
+ax_resist[1].set_title("Optimized Mask: Developed Resist")
+ax_resist[1].set_xlabel("X (pixels)")
+ax_resist[1].set_ylabel("Y (pixels)")
+
+# Configure both image axes.
+for axis in ax_resist:
+    configure_image_axis(axis)
+
+# Save developed resist comparison.
+fig_resist.savefig(
+    PROJECT_ROOT / "developed_resist_comparison.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+
+# ==============================================================================
+# 10. Figure 3: Aerial Image Comparison
+# ==============================================================================
+
+fig_aerial, ax_aerial = plt.subplots(
+    1,
+    2,
+    figsize=(14, 7),
+    constrained_layout=True
+)
+
+# Initial aerial image.
+initial_plot = ax_aerial[0].imshow(
+    fft_output_grid,
+    cmap="inferno"
+)
+
+ax_aerial[0].contour(
+    output_grid,
+    levels=[0.5],
+    colors="cyan",
+    linewidths=1.5
+)
+
+ax_aerial[0].set_title("Initial Mask: Aerial Image")
+ax_aerial[0].set_xlabel("X (pixels)")
+ax_aerial[0].set_ylabel("Y (pixels)")
+
+fig_aerial.colorbar(
+    initial_plot,
+    ax=ax_aerial[0],
+    label="Normalized Intensity"
+)
+
+# Optimized aerial image.
+optimized_plot = ax_aerial[1].imshow(
+    best_aerial_image,
+    cmap="inferno"
+)
+
+ax_aerial[1].contour(
+    best_mask,
+    levels=[0.5],
+    colors="cyan",
+    linewidths=1.5
+)
+
+ax_aerial[1].set_title("Optimized Mask: Aerial Image")
+ax_aerial[1].set_xlabel("X (pixels)")
+ax_aerial[1].set_ylabel("Y (pixels)")
+
+fig_aerial.colorbar(
+    optimized_plot,
+    ax=ax_aerial[1],
+    label="Normalized Intensity"
+)
+
+# Configure both image axes.
+for axis in ax_aerial:
+    configure_image_axis(axis)
+
+# Save aerial image comparison.
+fig_aerial.savefig(
+    PROJECT_ROOT / "aerial_image_comparison.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+
+# ==============================================================================
+# 11. Figure 4: Optimization Analysis
+# ==============================================================================
+
+fig_analysis, ax_analysis = plt.subplots(
+    1,
+    2,
+    figsize=(14, 7),
+    constrained_layout=True
+)
+
+# ------------------------------------------------------------------------------
+# Optimized Final Print Error Map
+# ------------------------------------------------------------------------------
+
+error_plot = ax_analysis[0].imshow(
+    optimized_error_map,
+    cmap="Reds",
+    vmin=0,
+    vmax=1
+)
+
+ax_analysis[0].set_title(
+    f"Optimized Final Print Error Map\n"
+    f"Incorrect Pixels: {optimized_error_count} "
+    f"({optimized_error_percentage:.2f}%)"
+)
+
+ax_analysis[0].set_xlabel("X (pixels)")
+ax_analysis[0].set_ylabel("Y (pixels)")
+
+fig_analysis.colorbar(
+    error_plot,
+    ax=ax_analysis[0],
+    label="Printing Error (1 = Incorrect, 0 = Correct)"
+)
+
+configure_image_axis(ax_analysis[0])
+
+
+# ------------------------------------------------------------------------------
+# Genetic Algorithm Convergence
+# ------------------------------------------------------------------------------
+
+ax_analysis[1].plot(
+    generations,
+    fitness_history,
+    linewidth=2
+)
+
+ax_analysis[1].set_title("Genetic Algorithm Convergence")
+ax_analysis[1].set_xlabel("Generation")
+ax_analysis[1].set_ylabel("Best Fitness (MSE)")
+
+ax_analysis[1].set_ylim(0, 12)
+
+ax_analysis[1].grid(True, alpha=0.3)
+
+ax_analysis[1].set_aspect("auto")
+
+
+# Save optimization analysis.
+fig_analysis.savefig(
+    PROJECT_ROOT / "optimization_analysis.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+
+# ==============================================================================
+# 12. Display Figures
+# ==============================================================================
+
+# Display all four figures.
 plt.show()
 
 
 # ==============================================================================
-# 9. Print Optimization Results
+# 13. Print Optimization Results
 # ==============================================================================
 
 print("\n========== PRINTING ERROR COMPARISON ==========")
@@ -345,6 +693,13 @@ print(
     f"Improvement:               "
     f"{initial_error_percentage - optimized_error_percentage:.4f} percentage points"
 )
+
+print("\n========== SAVED FIGURES ==========")
+
+print("1. mask_comparison.png")
+print("2. developed_resist_comparison.png")
+print("3. aerial_image_comparison.png")
+print("4. optimization_analysis.png")
 
 print(
     f"\nTotal execution time: "
