@@ -98,12 +98,4 @@ plt.tight_layout()
 
 plt.savefig(PROJECT_ROOT / "mask_comparison.png", dpi=300)
 
-plt.imsave(
-    PROJECT_ROOT / "optimized_mask.png",
-    best_mask,
-    cmap="gray",
-    vmin=0,
-    vmax=1
-)
-
-plt.show()
+plt.show() 
