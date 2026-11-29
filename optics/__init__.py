@@ -16,7 +16,6 @@ Date created: 2026-11-11
 """
 
 from optics.aerial_image import compute_aerial_image
-from optics.frequency_response import get_frequency_response
 
 
 __version__ = "0.1.0-dev"

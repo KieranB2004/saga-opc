@@ -20,7 +20,6 @@ Module purpose: Import and parse KLayout GDSII files containing target design pa
 """
 
 from geometry.import_gds import import_gds
-from geometry.export_mask_as_polygons import export_mask_as_polygons
 from geometry.convert_to_simulation_grid import convert_to_simulation_grid
 
 
