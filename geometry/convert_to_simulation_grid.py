@@ -19,7 +19,6 @@ Student tasks marked with TODO-grid-rasterization and [STUDENT-VERIFY] notes
 import numpy as np
 from typing import List, Tuple
 from shapely import Polygon as GeometryPolygon
-from geometry.export_mask_as_polygons import export_mask_as_polygons
 from config.config import CONFIG
 from shapely.geometry import Point
 
