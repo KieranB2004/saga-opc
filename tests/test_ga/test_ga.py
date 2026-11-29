@@ -277,8 +277,8 @@ ax[2, 1].set_title("Genetic Algorithm Convergence")
 ax[2, 1].set_xlabel("Generation")
 ax[2, 1].set_ylabel("Best Fitness (MSE)")
 
-# Restrict the displayed MSE range to 0-20.
-ax[2, 1].set_ylim(0, 20)
+# Restrict the displayed MSE range to 0-12.
+ax[2, 1].set_ylim(0, 12)
 
 ax[2, 1].grid(True, alpha=0.3)
 
