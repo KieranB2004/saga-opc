@@ -140,6 +140,7 @@ class GeneticAlgorithmOptimizer:
         self.max_generations = max_generations
         self.expected_children = expected_children
         self.seed = seed
+        self.best_fitness_history = []
     
     def optimize(
         self,
@@ -206,6 +207,8 @@ class GeneticAlgorithmOptimizer:
                 (selected_parents, mutated_children),
                 axis=0
             )
+            
+            self.best_fitness_history.append(best_fitness)
 
             print(
                 f"Generation {generation + 1}: "

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document records all AI-assisted development activities for the SAGA-OPC project to comply with University of Alberta Student Academic Integrity Policy.
+This document records all AI-assisted development activities for the GA-OPC project to comply with University of Alberta Student Academic Integrity Policy.
 
 ---
 
