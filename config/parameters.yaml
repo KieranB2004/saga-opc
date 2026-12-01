@@ -8,7 +8,7 @@ optimization:
   crossover_parent_count: 125       # Number of parents selected for crossover
   children_from_crossover: 125  # Children produced after parent removal
   mutation_rate: 0.0001
-  max_generations: 70
+  max_generations: 10
   spatial_dimensions: [192, 192]  # width, height in grid units, NOTE: change alongside window_size_xy in optics
   
 # ================================================================================
