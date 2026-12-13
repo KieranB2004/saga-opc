@@ -26,6 +26,7 @@ This project develops a Python-based computational simulator for simplified 193 
 - Fourier-domain optical simulation using FFT-based scalar diffraction theory
 - Simple threshold resist model for predicted pattern formation  
 - Genetic algorithm with configurable population size, crossover, mutation
+- All data comes from built-in mask_definition.py file that the user can edit to change the mask
 
 ### Project Limitations
 
