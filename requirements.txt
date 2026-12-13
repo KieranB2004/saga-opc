@@ -1,11 +1,10 @@
 # AI ASSISTANCE DISCLOSURE - requirements.txt
-# Created by Qwen 3.5 AI model (qwen3.5-9b-128k) via OpenCode tooling
+# Created with AI assistance using Qwen 3.5 (qwen3.5-9b-128k) via OpenCode tooling
 # For full disclosure: see AI_USAGE.md
 # Verification required per academic/engineering standards
 
-numpy>=1.26.0,<3.0.0          # Core numerical array operations, FFT functions
-scipy>=1.12.0,<2.0.0          # Scientific computing, Gaussian kernels, FFT utilities
-matplotlib>=3.8.0,<4.0.0      # 2D plotting for optimization progress visualization
-scikit-learn>=1.4.0,<2.0.0    # GaussianProcessRegressor for surrogate modeling
-pyyaml>=6.0.0,<7.0.0         # YAML configuration file parsing
-pytest>=8.0.0,<9.0.0          # Testing framework with parameterized tests
+numpy>=1.26.0,<3.0.0          # Numerical arrays and FFT operations
+scipy>=1.12.0,<2.0.0          # Scientific computing and numerical utilities
+matplotlib>=3.8.0,<4.0.0      # Optimization and result visualization
+pyyaml>=6.0.0,<7.0.0          # YAML configuration file parsing
+pytest>=8.0.0,<9.0.0          # Testing framework
