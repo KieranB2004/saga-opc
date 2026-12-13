@@ -1,5 +1,7 @@
 # AI Usage Disclosure Document
 
+# AI usage out of date - surrogate assisted not included. all related files removed and simplfied.
+
 ## Purpose
 
 This document records all AI-assisted development activities for the GA-OPC project to comply with University of Alberta Student Academic Integrity Policy.
