@@ -67,7 +67,7 @@ run tests/test_ga/test_ga.py
 
 if it does not run on first attempt, do control + c to end run and try again
 
-
+the .plot() method requires a macbook to display properly.
 ---
 
 ## Configuration
