@@ -4,11 +4,11 @@
 
 optimization:
   # GA Parameters (configurable per-experiment)
-  population_size: 250            # Default: 15 individuals per generation
-  crossover_parent_count: 125       # Number of parents selected for crossover
-  children_from_crossover: 125  # Children produced after parent removal
-  mutation_rate: 0.0001
-  max_generations: 10
+  population_size: 100            # Default: 15 individuals per generation
+  crossover_parent_count: 50       # Number of parents selected for crossover
+  children_from_crossover: 50  # Children produced after parent removal
+  mutation_rate: 0.001
+  max_generations: 30
   spatial_dimensions: [192, 192]  # width, height in grid units, NOTE: change alongside window_size_xy in optics
   
 # ================================================================================

@@ -61,30 +61,11 @@ Required packages (see `requirements.txt`):
 
 ---
 
-## Installation
-
-```bash
-# Clone or navigate to repository
-cd /path/to/opencode-engineering-validation
-
-# Create virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # On Linux/Mac
-# Or: venv\Scripts\activate on Windows
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Verify installation
-python -c "import numpy, scipy, matplotlib, sklearn; print('All packages installed successfully')"
-```
-
----
-
 ## Usage
 
 run tests/test_ga/test_ga.py
 
+if it does not run on first attempt, do control + c to end run and try again
 
 
 ---
