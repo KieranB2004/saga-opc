@@ -50,7 +50,6 @@ Required packages (see `requirements.txt`):
 - numpy (numerical computing)
 - scipy (scientific functions, FFT)
 - matplotlib (visualization)  
-- scikit-learn (Gaussian process models)
 - pyyaml (configuration parsing)
 - pytest (testing framework)
 
